@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ post.title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .meta { color: #7f8c8d; margin-bottom: 30px; }
+        .content { line-height: 1.6; }
+        .back-link { display: inline-block; margin-top: 30px; padding: 10px 20px;
+                     background: #3498db; color: white; text-decoration: none;
+                     border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>{{ post.title }}</h1>
+
+    <div class="meta">
+        发布时间：{{ post.created_date|date:"Y-m-d H:i" }}
+    </div>
+
+    <div class="content">
+        {{ post.content|linebreaks }}
+        <!-- linebreaks 将换行符转换为 <br> 标签 -->
+    </div>
+
+    <a href="{% url 'post_list' %}" class="back-link">← 返回列表</a>
+</body>
+</html>

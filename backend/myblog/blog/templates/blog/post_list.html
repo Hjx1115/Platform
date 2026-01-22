@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>我的博客</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; }
+        .post { border-bottom: 1px solid #eee; padding: 20px 0; }
+        .post h2 { color: #2c3e50; margin-top: 0; }
+        .date { color: #7f8c8d; font-size: 0.9em; }
+        .no-posts { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <h1>📝 我的博客</h1>
+
+    {% if posts %}
+        {% for post in posts %}
+        <div class="post">
+            <h2><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h2>
+            <p class="date">发布时间：{{ post.created_date|date:"Y-m-d H:i" }}</p>
+            <p>{{ post.content|truncatechars:200 }}</p>
+            <!-- truncatechars:200 显示前200个字符 -->
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-posts">暂无文章，去管理后台添加一些吧！</p>
+    {% endif %}
+</body>
+</html>
